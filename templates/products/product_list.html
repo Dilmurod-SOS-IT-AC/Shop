@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{# Catalog page: category menu on the left, products on the right #}
+
+{% block content %}
+<div class="layout">
+    <aside>
+        <h3>Categories</h3>
+        <a href="{% url 'products:product_list' %}">All</a>
+        {% for c in categories %}
+            <a href="{% url 'products:by_category' c.id %}"
+               {% if category and c.id == category.id %}class="active"{% endif %}>
+               {{ c.name }}
+            </a>
+        {% endfor %}
+    </aside>
+
+    <section>
+        <h1>{% if category %}{{ category.name }}{% else %}All products{% endif %}</h1>
+
+        {# Search form sends ?q=... with GET #}
+        <form method="get">
+            <input name="q" value="{{ query|default:'' }}" placeholder="Search...">
+            <button>🔍</button>
+        </form>
+
+        <div class="grid">
+        {% for p in products %}
+            <div class="card">
+                <h3><a href="{% url 'products:product_detail' p.pk %}">{{ p.name }}</a></h3>
+                <p>{{ p.category.name }}</p>
+                <b>{{ p.price }} so'm</b>
+            </div>
+        {% empty %}
+            <p>No products found.</p>
+        {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
