@@ -15,19 +15,29 @@ class Cart:
     def remove(self, product):
         pid = str(product.id)
 
-        self.cart[pid] = self.cart.get(pid, 0) - qty
-        if not self.cart[pid]:
-            return False
-        else: 
-            self.cart.remove()
-        
-        
+        if pid in self.cart:
+            del self.cart[pid]
+            self.save()
 
     def clear(self):
-        pass
+        self.session['cart'] = {}
+        self.cart = self.session('cart')
+        self.save()
 
     def save(self):
         self.session.modified = True
 
     def get_total(self):
-        pass
+        return sum((item['total'] for item in self), Decimal('0'))
+
+    def __iter__(self):
+        products = Product.objects.filter(id__in=self.cart.keys())
+        for product in products:
+            qty = self.cart[str(product.id)]
+            yield {
+                'product': product,
+                'quantity': qty,
+                'total': product.price * qty,
+            }
+    def __str__(self):
+        return sum(self.cart.values())
