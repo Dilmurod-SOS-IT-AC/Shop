@@ -9,11 +9,13 @@ def cart_detail(request):
 
 @require_POST
 def cart_add(request, product_id):
-    prodcut = get_object_or_404(Product, id=product_id)
+    product = get_object_or_404(Product, id=product_id)
     qty = int(request.POST.get('quantity', 1)) 
-    Cart(request).add(product= qty)
+    Cart(request).add(product, qty)
     return redirect('cart:cart_details')
 
 @require_POST
 def cart_remove(request, product_id):
-    pass
+    product = get_object_or_404(Product, id=product_id)
+    Cart(request).remove(product)
+    return redirect('cart:cart_details')
