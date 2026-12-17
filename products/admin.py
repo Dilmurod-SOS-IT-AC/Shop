@@ -5,7 +5,6 @@ from .models import Category, Product
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ('id', 'name')
 
-
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ('name', 'category', 'price', 'stock', 'is_available')
