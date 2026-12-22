@@ -13,7 +13,7 @@ class Order(models.Model):
 
     def get_total(self): return sum(i.get_cost() for i in self.items.all())
 
-class OrderItem():
+class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
 
