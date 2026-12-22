@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{# Checkout page: order summary + customer form #}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<h3>Your order</h3>
+<ul>
+{% for item in cart %}
+    <li>{{ item.quantity }} × {{ item.product.name }} = {{ item.total }}</li>
+{% endfor %}
+</ul>
+<p><b>Total: {{ cart.get_total }} so'm</b></p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">✅ Place order</button>
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{# Thank-you page shown after a successful order #}
+
+{% block content %}
+<h1>🎉 Thank you, {{ order.first_name }}!</h1>
+<p>Your order <b>#{{ order.id }}</b> has been placed.</p>
+<p>Total: {{ order.get_total }} so'm</p>
+<a href="{% url 'products:product_list' %}">Continue shopping</a>
+{% endblock %}
